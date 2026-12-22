@@ -23,7 +23,8 @@ only limit: grant only what you want the client to be able to do.
 - It is not offered in read-only mode, and it ignores toolset and lockdown restrictions.
 - Bodies are JSON, so release asset uploads (`uploads.github.com`) are not covered, and binary
   responses are omitted. Responses are cut at 200 kB.
-- Actions, Dependabot and Codespaces secrets must be sent already encrypted with the repository's
-  public key (libsodium sealed box); the server does not encrypt them.
+- Create or update Actions, Dependabot and Codespaces secrets with `github_secret_write`, which
+  encrypts the value with the scope's public key before sending it. The plain value still goes
+  through the client and its model, so do not use it for values they must not see.
 
 The MCP Apps UI is not built here (upstream builds it in the Dockerfile).

@@ -742,6 +742,12 @@ For negotiated supported protocol versions `2026-07-28` or newer, the consolidat
   - `method`: HTTP method (string, required)
   - `path`: API path with optional query string, e.g. '/repos/OWNER/REPO/keys?per_page=100'. Full URLs are rejected. (string, required)
 
+- **github_secret_write** - Create or update a secret
+  - `path`: API path of the secret, e.g. '/repos/OWNER/REPO/actions/secrets/NAME', '/repos/OWNER/REPO/environments/ENV/secrets/NAME' or '/orgs/ORG/dependabot/secrets/NAME' (string, required)
+  - `selected_repository_ids`: Repositories that can read the secret (organization or user secrets) (number[], optional)
+  - `value`: Plain secret value (string, required)
+  - `visibility`: Required for organization secrets (string, optional)
+
 </details>
 
 <details>
