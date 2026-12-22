@@ -595,6 +595,7 @@ The following sets of tools are available:
 | --- | ----------------------- | ------------------------------------------------------------- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="pkg/octicons/icons/person-dark.png"><source media="(prefers-color-scheme: light)" srcset="pkg/octicons/icons/person-light.png"><img src="pkg/octicons/icons/person-light.png" width="20" height="20" alt="person"></picture> | `context`               | **Strongly recommended**: Tools that provide context about the current user and GitHub context you are operating in |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="pkg/octicons/icons/workflow-dark.png"><source media="(prefers-color-scheme: light)" srcset="pkg/octicons/icons/workflow-light.png"><img src="pkg/octicons/icons/workflow-light.png" width="20" height="20" alt="workflow"></picture> | `actions` | GitHub Actions workflows and CI/CD operations |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="pkg/octicons/icons/apps-dark.png"><source media="(prefers-color-scheme: light)" srcset="pkg/octicons/icons/apps-light.png"><img src="pkg/octicons/icons/apps-light.png" width="20" height="20" alt="apps"></picture> | `api` | Raw access to any GitHub API endpoint |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="pkg/octicons/icons/code-square-dark.png"><source media="(prefers-color-scheme: light)" srcset="pkg/octicons/icons/code-square-light.png"><img src="pkg/octicons/icons/code-square-light.png" width="20" height="20" alt="code-square"></picture> | `code_quality` | GitHub Code Quality related tools |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="pkg/octicons/icons/codescan-dark.png"><source media="(prefers-color-scheme: light)" srcset="pkg/octicons/icons/codescan-light.png"><img src="pkg/octicons/icons/codescan-light.png" width="20" height="20" alt="codescan"></picture> | `code_security` | Code security related tools, such as GitHub Code Scanning |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="pkg/octicons/icons/copilot-dark.png"><source media="(prefers-color-scheme: light)" srcset="pkg/octicons/icons/copilot-light.png"><img src="pkg/octicons/icons/copilot-light.png" width="20" height="20" alt="copilot"></picture> | `copilot` | Copilot related tools |
@@ -728,6 +729,18 @@ For negotiated supported protocol versions `2026-07-28` or newer, the consolidat
   - `return_content`: Returns actual log content instead of URLs (boolean, optional)
   - `run_id`: The unique identifier of the workflow run. Required when failed_only is true to get logs for all failed jobs in the run. (number, optional)
   - `tail_lines`: Number of lines to return from the end of the log (number, optional)
+
+</details>
+
+<details>
+
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="pkg/octicons/icons/apps-dark.png"><source media="(prefers-color-scheme: light)" srcset="pkg/octicons/icons/apps-light.png"><img src="pkg/octicons/icons/apps-light.png" width="20" height="20" alt="apps"></picture> Api</summary>
+
+- **github_api_request** - Call the GitHub API
+  - `accept`: Accept header, e.g. 'application/vnd.github.diff'. Default: application/vnd.github.v3+json. (string, optional)
+  - `body`: JSON request body (any, optional)
+  - `method`: HTTP method (string, required)
+  - `path`: API path with optional query string, e.g. '/repos/OWNER/REPO/keys?per_page=100'. Full URLs are rejected. (string, required)
 
 </details>
 

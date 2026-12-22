@@ -28,6 +28,7 @@ func TestAddDefaultToolset(t *testing.T) {
 				"issues",
 				"pull_requests",
 				"users",
+				"api",
 			},
 		},
 		{
@@ -42,6 +43,7 @@ func TestAddDefaultToolset(t *testing.T) {
 				"issues",
 				"pull_requests",
 				"users",
+				"api",
 			},
 		},
 		{
@@ -54,6 +56,7 @@ func TestAddDefaultToolset(t *testing.T) {
 				"issues",
 				"pull_requests",
 				"users",
+				"api",
 			},
 		},
 		{
