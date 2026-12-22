@@ -165,6 +165,13 @@ var (
 		Icon:        "copilot",
 	}
 
+	ToolsetMetadataAPI = inventory.ToolsetMetadata{
+		ID:          "api",
+		Description: "Raw access to any GitHub API endpoint",
+		Default:     true,
+		Icon:        "apps",
+	}
+
 	// Feature flag names for granular tool variants.
 	// When active, consolidated tools are replaced by single-purpose granular tools.
 	FeatureFlagIssuesGranular       = "issues_granular"
@@ -273,6 +280,9 @@ func AllTools(t translations.TranslationHelperFunc, opts ...ToolOption) []invent
 		IssueArtifactRead(t),
 		IssueArtifactWrite(t),
 		FindDuplicate(t),
+
+		// Raw API access
+		APIRequest(t),
 
 		// User tools
 		SearchUsers(t),

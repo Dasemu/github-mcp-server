@@ -1,0 +1,54 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "readOnlyHint": false,
+    "title": "Call the GitHub API"
+  },
+  "description": "Call any GitHub REST API endpoint (or GraphQL with POST /graphql), like 'gh api'. Use it for operations without a dedicated tool, such as deploy keys, secrets, webhooks or repository settings. Endpoints are documented at https://docs.github.com/rest.",
+  "inputSchema": {
+    "properties": {
+      "accept": {
+        "description": "Accept header, e.g. 'application/vnd.github.diff'. Default: application/vnd.github.v3+json.",
+        "type": "string"
+      },
+      "body": {
+        "description": "JSON request body"
+      },
+      "method": {
+        "description": "HTTP method",
+        "enum": [
+          "GET",
+          "HEAD",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "type": "string"
+      },
+      "path": {
+        "description": "API path with optional query string, e.g. '/repos/OWNER/REPO/keys?per_page=100'. Full URLs are rejected.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ],
+    "type": "object"
+  },
+  "name": "github_api_request",
+  "outputSchema": {
+    "properties": {
+      "response": {
+        "description": "HTTP status, pagination links and response body",
+        "type": "string"
+      }
+    },
+    "required": [
+      "response"
+    ],
+    "type": "object"
+  }
+}

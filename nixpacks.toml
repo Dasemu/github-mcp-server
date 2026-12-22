@@ -1,0 +1,13 @@
+# Build for remote-mcp-manager, which ignores the Dockerfile. See docs/remote-mcp-manager.md.
+providers = ["go"]
+
+[variables]
+# Nixpacks ships an older Go than go.mod requires: let Go fetch the right toolchain.
+GOTOOLCHAIN = "auto"
+CGO_ENABLED = "0"
+
+[phases.build]
+cmds = ["go build -ldflags='-s -w' -o github-mcp-server ./cmd/github-mcp-server"]
+
+[start]
+cmd = "./github-mcp-server http --port ${PORT:-8082}"
