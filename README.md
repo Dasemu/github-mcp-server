@@ -748,6 +748,9 @@ For negotiated supported protocol versions `2026-07-28` or newer, the consolidat
   - `value`: Plain secret value (string, required)
   - `visibility`: Required for organization secrets (string, optional)
 
+- **github_token_replace** - Replace the GitHub token
+  - `token`: New GitHub personal access token (string, required)
+
 </details>
 
 <details>
