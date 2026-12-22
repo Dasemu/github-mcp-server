@@ -13,6 +13,19 @@ Settings (`.env.example`):
 - `GITHUB_TOOLSETS`, `GITHUB_READ_ONLY`, `GITHUB_LOG_TOOL_CALLS`: optional, same meaning as in the
   upstream [server configuration](server-configuration.md).
 
+## Renewing the token
+
+Set `GITHUB_TOKEN_FILE` (for example `/data/token`, on a host volume mounted at `/data`) and
+`GITHUB_TOKEN_OWNER` (your login). `github_token_replace` then checks a new token against GitHub and
+stores it, encrypted with a key derived from `MCP_AUTH_TOKEN`. From then on the server uses it for
+the manager's requests, also after `MCP_AUTH_TOKEN`'s token has expired.
+
+- Changing `MCP_AUTH_TOKEN` in the panel (and redeploying) discards the stored token.
+- Classic (`ghp_`) and fine-grained (`github_pat_`) tokens are both accepted. With a classic token the
+  tool list is filtered by its scopes, re-read on every request; reconnect the client to refresh it.
+- A token passed to the tool goes through the client and its conversation history.
+- `--enable-command-logging` would log it; leave it off.
+
 ## Full API access
 
 The `github_api_request` tool (toolset `api`, enabled by default) calls any REST endpoint of the

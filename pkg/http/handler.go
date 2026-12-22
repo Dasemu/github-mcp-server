@@ -141,6 +141,7 @@ func (h *Handler) RegisterMiddleware(r chi.Router) {
 		// Must run first: bounds the body before anything downstream reads it.
 		middleware.WithMaxBodySize(h.maxRequestBodyBytes()),
 		middleware.ExtractUserToken(h.oauthCfg),
+		middleware.WithManagedToken(h.logger),
 		middleware.WithRequestConfig,
 		middleware.WithMCPParse(),
 		middleware.WithPATScopes(h.logger, h.scopeFetcher),
