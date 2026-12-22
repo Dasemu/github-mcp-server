@@ -283,6 +283,7 @@ func AllTools(t translations.TranslationHelperFunc, opts ...ToolOption) []invent
 
 		// Raw API access
 		APIRequest(t),
+		SecretWrite(t),
 
 		// User tools
 		SearchUsers(t),

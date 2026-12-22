@@ -24,6 +24,7 @@ var toolCoverageExemptions = map[string]string{
 	"custom_properties_read":                      "Custom-property administration is a distinct governance workflow not covered by the current catalog.",
 	"custom_properties_write":                     "Custom-property administration is a distinct governance workflow not covered by the current catalog.",
 	"get_gist":                                    "Gist lifecycle is separate from the repository workflows covered by the current catalog.",
+	"github_secret_write":                         "Secret provisioning is administration outside every catalog workflow.",
 	"github_api_request":                          "Raw API access is a fallback for operations outside every catalog workflow.",
 	"hide_issue_comment":                          "Comment moderation is outside the current issue authoring and backlog workflows.",
 	"hide_pull_request_review":                    "Review moderation is outside the current pull-request authoring and review workflows.",
